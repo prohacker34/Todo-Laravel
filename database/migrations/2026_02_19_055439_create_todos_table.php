@@ -14,9 +14,12 @@ return new class extends Migration
     Schema::create('todos', function (Blueprint $table) {
         $table->id();
         $table->string('title');
-        $table->boolean('completed')->default(false);
+        $table->boolean('completed')->default(false); // member marks as done
+        $table->boolean('approved')->default(false);  // admin approves
+        $table->foreignId('user_id')->constrained()->onDelete('cascade'); // owner of the task
         $table->timestamps();
     });
+
 }
 
 

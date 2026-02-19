@@ -1,10 +1,26 @@
 <?php
-use App\Http\Controllers\TodoController;
 
-Route::get('/', [TodoController::class, 'index'])->name('todos.index');
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
 
-Route::post('/todo', [TodoController::class, 'store'])->name('todos.store');
+Route::get('/', function () {
+    return view('welcome');
+});
 
-Route::get('/todo/complete/{id}', [TodoController::class, 'complete'])->name('todos.complete');
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::get('/todo/delete/{id}', [TodoController::class, 'destroy'])->name('todos.delete');
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+use App\Http\Controllers\AdminController;
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    // Make sure it says 'dashboard' ^^^^ not 'index'
+});
+require __DIR__.'/auth.php';

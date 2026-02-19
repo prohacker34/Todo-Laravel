@@ -22,10 +22,11 @@ class TodoController extends Controller
         ]);
 
         Todo::create([
-            'title' => $request->title
+            'title' => $request->title,
+            'user_id' => auth()->id(), // assign to logged in user
         ]);
 
-        return redirect()->back();
+        return back();
     }
 
     // Mark as completed
